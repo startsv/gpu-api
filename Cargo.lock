@@ -336,6 +336,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "9e1b586273c5702936fe7b7d6896644d8be71e6314cfe09d3167c95f712589e8"
 
 [[package]]
+name = "bevy_mikktspace"
+version = "1.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bff34eb29ff4b8a8688bc7299f14fb6b597461ca80fec03ed7d22939ab33e48f"
+
+[[package]]
 name = "bit-set"
 version = "0.10.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -804,6 +810,16 @@ name = "dpi"
 version = "0.1.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76"
+
+[[package]]
+name = "dsl-compiler"
+version = "0.1.0"
+dependencies = [
+ "data-arena",
+ "ecow",
+ "kdl",
+ "log",
+]
 
 [[package]]
 name = "ecow"
@@ -1787,6 +1803,7 @@ dependencies = [
 name = "mesh-build"
 version = "0.1.0"
 dependencies = [
+ "bevy_mikktspace",
  "bounds",
  "data-arena",
  "ecow",
@@ -1807,6 +1824,7 @@ version = "0.1.0"
 dependencies = [
  "bounds",
  "data-arena",
+ "dsl-compiler",
  "ecow",
  "glam",
  "gpu-api-relay",

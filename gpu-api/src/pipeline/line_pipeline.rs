@@ -3,7 +3,7 @@ use bytemuck::{Pod, Zeroable};
 use wgpu::{DepthStencilState, RenderPass, TextureFormat, util::DeviceExt};
 use gpu_api_relay::model_bindless_data::CameraUniform;
 
-pub const LINE_VERTICES_COUNT: u64 = 20000;
+pub const LINE_VERTICES_COUNT: u64 = 30000;
 
 /// The properties of a line.
 #[derive(Clone, Copy, Debug, Pod, Zeroable)]
