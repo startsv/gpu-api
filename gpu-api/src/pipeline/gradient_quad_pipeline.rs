@@ -1,7 +1,7 @@
 use std::mem;
 use bytemuck::{Pod, Zeroable};
 use wgpu::{DepthStencilState, RenderPass, TextureFormat};
-use crate::pipeline::solid_quad_pipeline::{MAX_QUADS_COUNT, Uniforms};
+use crate::pipeline::solid_quad_pipeline::{MAX_QUADS, Uniforms};
 
 /// The properties of a quad.
 #[derive(Clone, Copy, Debug, Pod, Zeroable)]
@@ -208,7 +208,7 @@ impl Pipeline {
 
         let vertex_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("Quad instance buffer"),
-            size: mem::size_of::<GradientQuad>() as u64 * MAX_QUADS_COUNT,
+            size: mem::size_of::<GradientQuad>() as u64 * MAX_QUADS,
             usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false
         });

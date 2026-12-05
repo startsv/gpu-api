@@ -11,6 +11,7 @@ struct SolidVertexInput {
     @location(8) shadow_blur_radius: f32,
     @location(9) snap: u32,
     @location(10) clip: vec4<f32>,
+    @location(11) scroll_id: u32,
 }
 
 struct SolidVertexOutput {
@@ -31,7 +32,12 @@ struct SolidVertexOutput {
 fn solid_vs_main(input: SolidVertexInput) -> SolidVertexOutput {
     var out: SolidVertexOutput;
 
-    var bounds = shadow_expanded_bounds(input.pos, input.scale, input.shadow_offset, input.shadow_blur_radius) * globals.scale;
+    // 1. Apply scroll offset in logical UI coordinates BEFORE shadow bounds, scaling, and pixel snapping
+    let scroll_offset = get_scroll_offset(input.scroll_id);
+    let scrolled_pos = input.pos - scroll_offset;
+
+    // 2. Everything below automatically uses scrolled_pos (including SDF out.pos and pixel snapping)
+    var bounds = shadow_expanded_bounds(scrolled_pos, input.scale, input.shadow_offset, input.shadow_blur_radius) * globals.scale;
     var pos: vec2<f32> = bounds.xy;
     var scale: vec2<f32> = bounds.zw;
 
@@ -55,14 +61,14 @@ fn solid_vs_main(input: SolidVertexInput) -> SolidVertexOutput {
     out.position = globals.transform * transform * vec4<f32>(vertex_position(input.vertex_index), 0.0, 1.0);
     out.color = premultiply(input.color);
     out.border_color = premultiply(input.border_color);
-    out.pos = input.pos * globals.scale + pos_snap;
+    out.pos = scrolled_pos * globals.scale + pos_snap;
     out.scale = input.scale * globals.scale + scale_snap;
     out.border_radius = border_radius * globals.scale;
     out.border_width = input.border_width * globals.scale;
     out.shadow_color = premultiply(input.shadow_color);
     out.shadow_offset = input.shadow_offset * globals.scale;
     out.shadow_blur_radius = input.shadow_blur_radius * globals.scale;
-    out.clip = input.clip;
+    out.clip = input.clip;    
 
     return out;
 }

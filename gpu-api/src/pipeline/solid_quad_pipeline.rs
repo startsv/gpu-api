@@ -4,7 +4,8 @@ use bytemuck::{Pod, Zeroable};
 use wgpu::{DepthStencilState, RenderPass, TextureFormat};
 use glam::{Mat4, Vec3};
 
-pub const MAX_QUADS_COUNT: u64 = 1000;
+pub const MAX_QUADS: u64 = 1000;
+pub const MAX_SCROLL_OFFSETS: usize = 128; // Must be an even number
 
 /// The properties of a quad.
 #[derive(Clone, Copy, Debug, Pod, Zeroable)]
@@ -41,16 +42,21 @@ pub struct SolidQuad {
     pub snap: u32,
 
     /// Quad parts will be discarded if they are outside of component coordinates.
-    pub clip: [f32; 4]
+    pub clip: [f32; 4],
+
+    /// Scroll container id.
+    pub scroll_id: u32,
 }
 
 #[repr(C)]
 #[derive(Debug, Clone, Copy, Pod, Zeroable)]
 pub struct Uniforms {
-    pub transform: [f32; 16],
-    pub scale: f32,
-    pub _padding: f32,
-    pub viewport_offset: [f32; 2],     
+    pub transform: [f32; 16],                   // 64 bytes (offset 0)
+    pub scale: f32,                             // 4 bytes  (offset 64)
+    pub _padding: f32,                          // 4 bytes  (offset 68)
+    pub viewport_offset: [f32; 2],              // 8 bytes  (offset 72)
+    // 128 * 8 bytes = 1024 bytes == 64 * 16 bytes (vec4<f32>)
+    pub scroll_offsets: [[f32; 2]; MAX_SCROLL_OFFSETS], // 1024 bytes (offset 80)
 }
 
 impl Uniforms {
@@ -59,7 +65,8 @@ impl Uniforms {
             transform: *transformation.as_ref(),
             scale,
             _padding: 0.0,
-            viewport_offset,            
+            viewport_offset,
+            scroll_offsets: [[0.0, 0.0]; MAX_SCROLL_OFFSETS],
         }
     }
 }
@@ -69,7 +76,8 @@ impl Default for Uniforms {
             transform: *Transformation::identity().as_ref(),
             scale: 1.0,
             _padding: 0.0,
-            viewport_offset: [0.0, 0.0],            
+            viewport_offset: [0.0, 0.0],
+            scroll_offsets: [[0.0, 0.0]; MAX_SCROLL_OFFSETS],
         }
     }
 }
@@ -181,7 +189,8 @@ impl Pipeline {
                             7 => Float32x2, // shadow offset                            
                             8 => Float32,   // shadow blur radius                            
                             9 => Uint32,    // snap                            
-                            10 => Float32x4 // clip
+                            10 => Float32x4,// clip
+                            11 => Uint32,   // scroll container id
                         )
                     })],
                     compilation_options:
@@ -226,7 +235,7 @@ impl Pipeline {
 
         let vertex_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("Quad instance buffer"),
-            size: mem::size_of::<SolidQuad>() as u64 * MAX_QUADS_COUNT,
+            size: mem::size_of::<SolidQuad>() as u64 * MAX_QUADS,
             usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
             mapped_at_creation: false
         });
