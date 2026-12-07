@@ -4,7 +4,7 @@ use bytemuck::{Pod, Zeroable};
 use wgpu::{DepthStencilState, RenderPass, TextureFormat};
 use glam::{Mat4, Vec3};
 
-pub const MAX_QUADS: u64 = 1000;
+pub const MAX_QUADS: u64 = 1100;
 pub const MAX_SCROLL_OFFSETS: usize = 128; // Must be an even number
 
 /// The properties of a quad.
