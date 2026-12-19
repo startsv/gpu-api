@@ -391,7 +391,7 @@ pub fn new(device: &Device, config: &wgpu::SurfaceConfiguration, camera_uniform:
             ],
         }),
         primitive: wgpu::PrimitiveState {
-            cull_mode: None,
+            cull_mode: Some(wgpu::Face::Back),
             ..Default::default()
         },
         depth_stencil,
