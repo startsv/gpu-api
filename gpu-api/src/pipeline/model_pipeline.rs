@@ -191,8 +191,6 @@ pub fn new(device: &Device, config: &wgpu::SurfaceConfiguration, camera_uniform:
         ..Default::default()
     });
 
-    
-
     let metallic_roughness_sampler = device.create_sampler(&wgpu::SamplerDescriptor {            
         address_mode_u: wgpu::AddressMode::Repeat,
         address_mode_v: wgpu::AddressMode::Repeat,

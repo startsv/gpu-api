@@ -144,7 +144,8 @@ fn fs_main(in: FragmentInput) -> @location(0) vec4<f32> {
     let H = normalize(V + L);
 
     let base_color_tex = textureSample(base_color_texture, base_color_sampler, in.uv);
-    let albedo = base_color_tex.rgb * material_factors.base_color_factor.rgb;
+    let albedo_a = base_color_tex * material_factors.base_color_factor;
+    let albedo = albedo_a.rgb;
     let metallic_roughness_tex = textureSample(metallic_roughness_texture, metallic_roughness_sampler, in.uv).rg;
     let metallic = metallic_roughness_tex.r;
     let roughness = metallic_roughness_tex.g;
@@ -182,5 +183,5 @@ fn fs_main(in: FragmentInput) -> @location(0) vec4<f32> {
     let ambient = vec3<f32>(0.3) * albedo;
     let final_color = ambient + (k_d * albedo / PI + specular) * radiance * NdotL;
 
-    return vec4<f32>(final_color, base_color_tex.a);
+    return vec4<f32>(final_color, albedo_a.a);
 }

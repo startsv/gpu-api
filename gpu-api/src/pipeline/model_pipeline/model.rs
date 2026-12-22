@@ -443,9 +443,9 @@ impl Object {
                     for texture_item in material.textures {
                         let index_str = texture_item.index.to_string();
 
-                        log::warn!("Creating texture from vec: {}, index {}, size {}", model_data.name, texture_item.index, texture_item.payload.as_ref().expect("Empty encoded image for texture").len());
+                        log::info!("Creating texture from vec: {}, index {}, size {}", model_data.name, texture_item.index, texture_item.payload.as_ref().expect("Empty encoded image for texture").len());
 
-                        let texture_payload = texture_item.payload.as_ref().expect("Empty encoded image for texture");                
+                        let texture_payload = texture_item.payload.as_ref().expect("Empty encoded image for texture");
                         
                         let texture_image = match texture_item.image_format {
                             gpu_api_dto::ImageFormat::R8G8B8 => {                    
