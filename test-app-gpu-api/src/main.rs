@@ -342,6 +342,7 @@ async fn run() {
             shadow_blur_radius,
             snap: 0,
             scroll_id: 0,
+            clip_scroll_id: 0,
         },
         solid_quad_pipeline::SolidQuad {
             border_color: [0.0, 0.5, 0.0, 1.0],
@@ -356,6 +357,7 @@ async fn run() {
             shadow_blur_radius,
             snap: 0,
             scroll_id: 0,
+            clip_scroll_id: 0,
         },
         solid_quad_pipeline::SolidQuad {
             border_color: [0.0, 0.5, 0.0, 1.0],
@@ -370,6 +372,7 @@ async fn run() {
             shadow_blur_radius,
             snap: 0,
             scroll_id: 0,
+            clip_scroll_id: 0,
         }
     ];
 

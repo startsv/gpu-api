@@ -46,6 +46,9 @@ pub struct SolidQuad {
 
     /// Scroll container id.
     pub scroll_id: u32,
+
+    /// Scroll cplip id.
+    pub clip_scroll_id: u32,
 }
 
 #[repr(C)]
@@ -191,6 +194,7 @@ impl Pipeline {
                             9 => Uint32,    // snap                            
                             10 => Float32x4,// clip
                             11 => Uint32,   // scroll container id
+                            12 => Uint32,   // scroll clip id
                         )
                     })],
                     compilation_options:
