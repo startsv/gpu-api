@@ -94,10 +94,11 @@ async fn run() {
                         max_binding_array_sampler_elements_per_shader_stage: gpu_api::pipeline::model_bindless_pipeline::MAX_TEXTURES * 4,                        
                         ..Default::default()
                     }
-                },
+                },                
                 experimental_features: ExperimentalFeatures::disabled(),
                 memory_hints: MemoryHints::Performance,
                 trace: wgpu::Trace::Off,
+                ..Default::default()
             })
         .await
         .expect("Failed to create device");    

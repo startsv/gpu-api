@@ -33,7 +33,8 @@ impl Texture {
                 format: wgpu::TextureFormat::Astc { block: wgpu::AstcBlock::B4x4, channel: wgpu::AstcChannel::UnormSrgb },
                 //format: wgpu::TextureFormat::Bc7RgbaUnormSrgb,
                 usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
-                view_formats: &[]                
+                view_formats: &[],
+                texture_binding_view_dimension: None,
             },
             wgpu::util::TextureDataOrder::MipMajor,
             &data
@@ -75,7 +76,8 @@ impl Texture {
                 dimension: wgpu::TextureDimension::D2,
                 format,
                 usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
-                view_formats: &[]                
+                view_formats: &[],
+                texture_binding_view_dimension: None,
             }
         );        
 
@@ -150,7 +152,8 @@ impl Texture {
                 dimension: wgpu::TextureDimension::D2,
                 format,
                 usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
-                view_formats: &[]                
+                view_formats: &[],
+                texture_binding_view_dimension: None,
             }
         );        
 
@@ -194,7 +197,8 @@ impl Texture {
             format: wgpu::TextureFormat::Depth32Float,
             usage: wgpu::TextureUsages::RENDER_ATTACHMENT
                 | wgpu::TextureUsages::TEXTURE_BINDING,
-            view_formats: &[]
+            view_formats: &[],
+            texture_binding_view_dimension: None,
         };
         let texture = device.create_texture(&desc);
 

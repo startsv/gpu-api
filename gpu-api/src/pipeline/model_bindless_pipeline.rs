@@ -454,6 +454,7 @@ impl ModelBindlessResources {
             format: wgpu::TextureFormat::Rgba8UnormSrgb,
             usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
         
         let dummy_pixel = [255, 255, 255, 255];
@@ -687,6 +688,7 @@ impl ModelBindlessResources {
             format: wgpu::TextureFormat::Rgba32Float,
             usage: wgpu::TextureUsages::TEXTURE_BINDING | wgpu::TextureUsages::COPY_DST,
             view_formats: &[],
+            texture_binding_view_dimension: None,
         });
 
         let matrix_bytes: &[u8] = bytemuck::cast_slice(joint_matrices);

@@ -1,7 +1,7 @@
 use wincode::{SchemaWrite, SchemaRead, WriteError, ReadError, serialize, deserialize};
 use serde_derive::{Serialize, Deserialize};
 use image::DynamicImage;
-use lz4_flex::compress_prepend_size;
+use lz4_flex::block::compress_prepend_size;
 
 #[derive(Debug, Clone, SchemaWrite, SchemaRead, Serialize, Deserialize)]
 pub struct ModelData {

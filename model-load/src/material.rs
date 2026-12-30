@@ -1,4 +1,4 @@
-use lz4_flex::compress_prepend_size;
+use lz4_flex::block::compress_prepend_size;
 use image::{DynamicImage, ImageReader};
 use log::*;
 use gltf::{image::Format, Material};

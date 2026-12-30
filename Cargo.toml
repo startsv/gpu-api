@@ -6,7 +6,6 @@ members = [
 	"gpu-api-relay",
 	"gpu-api-dto",
 	"test-app-gpu-api",
-	"test-server-gpu-api",
-	"model-utils",
+	"test-server-gpu-api",	
 	"model-load"
 ]
