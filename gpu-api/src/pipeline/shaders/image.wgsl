@@ -103,7 +103,7 @@ fn solid_fs_main(
         discard;
     }
 
-    var mixed_color: vec4<f32> = textureSample(image_texture, image_sampler, input.texture_coordinates);    
+    var mixed_color: vec4<f32> = textureSample(image_texture, image_sampler, input.texture_coordinates);
 
     let local_pixel_pos = input.position.xy - globals.viewport_offset;
 

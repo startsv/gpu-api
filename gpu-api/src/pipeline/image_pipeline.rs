@@ -2,7 +2,7 @@ use std::mem;
 use bytemuck::{Pod, Zeroable};
 use wgpu::{DepthStencilState, RenderPass, TextureFormat};
 use image::DynamicImage;
-use crate::pipeline::{solid_quad_pipeline::{Transformation, Uniforms}};
+use crate::{pipeline::solid_quad_pipeline::Uniforms, texture::Texture};
 
 pub const MAX_IMAGE_QUADS_COUNT: u64 = 1000;
 
@@ -96,6 +96,41 @@ impl ImageObject {
             quads
         }
     }
+
+    pub fn from_texture(device: &wgpu::Device, queue: &wgpu::Queue, pipeline: &Pipeline, name: &str, is_active: bool, image_texture: Texture, quads: Vec<ImageQuad>) -> ImageObject {
+        let vertex_buffer = device.create_buffer(&wgpu::BufferDescriptor {
+            label: Some("Quad instance buffer"),
+            size: mem::size_of::<ImageQuad>() as u64 * MAX_IMAGE_QUADS_COUNT,
+            usage: wgpu::BufferUsages::VERTEX | wgpu::BufferUsages::COPY_DST,
+            mapped_at_creation: false
+        });
+
+        let image_bind_group = device.create_bind_group(
+            &wgpu::BindGroupDescriptor {
+                layout: &pipeline.image_bind_group_layout,
+                entries: &[
+                    wgpu::BindGroupEntry {
+                        binding: 0,
+                        resource: wgpu::BindingResource::TextureView(&image_texture.view),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 1,
+                        resource: wgpu::BindingResource::Sampler(&pipeline.image_sampler),
+                    }
+                ],
+                label: Some("Image bind group"),
+            }
+        );
+
+        ImageObject {
+            name: name.to_owned(),
+            is_active,
+            vertex_buffer,
+            image_bind_group,
+            image_texture,
+            quads
+        }
+    }
 }
 
 impl Pipeline {
@@ -103,7 +138,7 @@ impl Pipeline {
         for image_object in image_objects {
             if image_object.is_active == false || image_object.quads.len() == 0 {
                 continue;
-            }            
+            }
 
             render_pass.set_pipeline(&self.pipeline);
             render_pass.set_bind_group(0, &self.uniform_bind_group, &[]);
@@ -111,7 +146,7 @@ impl Pipeline {
             render_pass.set_vertex_buffer(0, image_object.vertex_buffer.slice(..));
 
             render_pass.draw(0..6, 0..image_object.quads.len() as u32);
-        }        
+        }
     }
 
     pub fn new(device: &wgpu::Device, depth_stencil: Option<DepthStencilState>) -> Pipeline {
@@ -181,9 +216,7 @@ impl Pipeline {
             min_filter: wgpu::FilterMode::Linear,
             mipmap_filter: wgpu::MipmapFilterMode::Linear,
             ..Default::default()
-        });
-        
-        
+        });        
 
         let layout =
             device.create_pipeline_layout(&wgpu::PipelineLayoutDescriptor {
