@@ -97,6 +97,25 @@ impl ImageObject {
         }
     }
 
+    pub fn update_bind_group(&mut self, device: &wgpu::Device, pipeline: &Pipeline) {
+        self.image_bind_group = device.create_bind_group(
+            &wgpu::BindGroupDescriptor {
+                layout: &pipeline.image_bind_group_layout,
+                entries: &[
+                    wgpu::BindGroupEntry {
+                        binding: 0,
+                        resource: wgpu::BindingResource::TextureView(&self.image_texture.view),
+                    },
+                    wgpu::BindGroupEntry {
+                        binding: 1,
+                        resource: wgpu::BindingResource::Sampler(&pipeline.image_sampler),
+                    }
+                ],
+                label: Some("Image bind group"),
+            }
+        );        
+    }
+
     pub fn from_texture(device: &wgpu::Device, queue: &wgpu::Queue, pipeline: &Pipeline, name: &str, is_active: bool, image_texture: Texture, quads: Vec<ImageQuad>) -> ImageObject {
         let vertex_buffer = device.create_buffer(&wgpu::BufferDescriptor {
             label: Some("Quad instance buffer"),
